@@ -2162,6 +2162,183 @@ button {
 }
 
 /* ==========================================================================
+   Pack constellation screen
+
+   No strip, no disc: the animals are bodies in one field. The active pet holds
+   the centre at full size — big enough that the clip reads as motion, not as an
+   icon — and the others orbit it. Tapping a satellite swaps it inward; tapping
+   the centre spreads all three to equal positions, so "wszystkie" is expressed
+   as the absence of hierarchy rather than as a control.
+   ========================================================================== */
+
+.orbit {
+  position: relative;
+  /* Tall enough for the lowest orbit slot (centre + 92 + half a satellite);
+     the caption sits below the field, not inside it, so a big lead avatar can
+     never crop its own name. */
+  height: 284px;
+  margin-top: 6px;
+}
+
+.orbit::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 76, 242, 0.1), transparent 66%);
+}
+
+/* One base size for every body; hierarchy comes from scale, so the swap can be
+   a single transform transition instead of a layout change. */
+.body {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #e8ddd0;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(23, 23, 26, 0.16);
+  transition: transform 0.52s cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 0.4s ease;
+}
+
+.body video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.body--lead {
+  z-index: 2;
+  box-shadow: 0 0 0 5px #fff, 0 16px 40px rgba(23, 23, 26, 0.22);
+}
+
+.body__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px var(--edge, transparent);
+  transition: box-shadow 0.4s ease;
+}
+
+/* Caption ------------------------------------------------------------------ */
+
+.orbit__caption {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.orbit__name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.orbit__sub {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8a8590;
+}
+
+.orbit__hint {
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #b3aeba;
+}
+
+/* Airy list ---------------------------------------------------------------- */
+
+.jobs {
+  padding: 26px var(--gutter) 0;
+  display: grid;
+  gap: 4px;
+}
+
+.job {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px 4px;
+  text-align: left;
+  background: none;
+}
+
+.job__dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot, #ccc);
+}
+
+.job__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.job__title {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job--done .job__title {
+  color: #adadb5;
+  text-decoration: line-through;
+}
+
+.job__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9a96a1;
+}
+
+.job--late .job__meta {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.job__check {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #d6d5dd;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.job--done .job__check {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+/* ==========================================================================
    Tab bar
    ========================================================================== */
 

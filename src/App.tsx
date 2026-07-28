@@ -9,6 +9,7 @@ import { DayPlan } from './screens/DayPlan'
 import { CareRings } from './screens/CareRings'
 import { CareDial } from './screens/CareDial'
 import { PetsAll } from './screens/PetsAll'
+import { PackOrbit } from './screens/PackOrbit'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -71,6 +72,12 @@ const SCREENS = [
     tab: 'Zwierzaki — wszystkie',
     caption: 'Schemat ekranu 5 w stanie „wszystkie”: hero staje się tryptykiem',
     render: () => <PetsAll />,
+  },
+  {
+    id: 'orbit',
+    tab: 'Sfora — konstelacja',
+    caption: 'Aktywny trzyma środek, reszta krąży; dotknięcie środka rozkłada trójkę po równo',
+    render: () => <PackOrbit />,
   },
 ]
 
