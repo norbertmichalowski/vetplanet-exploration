@@ -1212,6 +1212,350 @@ button {
 }
 
 /* ==========================================================================
+   Day plan screen — timeline variant
+
+   Screen 5 answers "what does this pet need". This one answers "what do I do
+   next", which is the question a multi-pet household actually has. That makes
+   "wszystkie" the default rather than an extra: the value of the screen is
+   interleaving pets in one chronological run.
+   ========================================================================== */
+
+.screen--canvas {
+  background: #f5f4f7;
+}
+
+.day__head {
+  padding: 10px var(--gutter) 0;
+}
+
+.day__date {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a09aa8;
+}
+
+.day__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 5px 0 0;
+}
+
+.day__title h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.day__left {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+
+/* Filters ------------------------------------------------------------------ */
+
+.day__filters {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 14px;
+  padding: 14px var(--gutter) 14px;
+  background: linear-gradient(180deg, #f5f4f7 72%, rgba(245, 244, 247, 0));
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 60px;
+  flex: 0 0 auto;
+}
+
+.filter__ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2.5px solid transparent;
+  background: #e9e7ee;
+}
+
+.filter--on .filter__ring {
+  border-color: var(--indigo);
+  background: #fff;
+}
+
+.filter__clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  background: #e8ddd0;
+}
+
+/* "All" is drawn as the pack itself — three clips clustered — so the option
+   reads without a label doing the explaining. */
+.filter__cluster {
+  /* A span whose parent is not a flex container stays inline, and inline boxes
+     ignore width/height — which collapses the cluster and lets the clips escape. */
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.filter__cluster video {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1.5px solid #fff;
+}
+
+.filter__cluster video:nth-child(1) {
+  top: 0;
+  left: 11px;
+}
+
+.filter__cluster video:nth-child(2) {
+  bottom: 0;
+  left: 0;
+}
+
+.filter__cluster video:nth-child(3) {
+  bottom: 0;
+  right: 0;
+}
+
+.filter__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9a96a1;
+}
+
+.filter--on .filter__name {
+  color: var(--ink);
+}
+
+/* Timeline ----------------------------------------------------------------- */
+
+.day__line {
+  position: relative;
+  padding: 4px var(--gutter) 0;
+}
+
+/* The rail is one continuous stroke behind every row, so the day reads as a
+   single run rather than as a set of cards. */
+.day__line::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--gutter) + 57px);
+  top: 0;
+  bottom: 18px;
+  width: 2px;
+  background: #e5e2ea;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 26px 1fr;
+  align-items: start;
+  gap: 0 8px;
+  padding-bottom: 14px;
+}
+
+.slot__time {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a8590;
+  text-align: right;
+  padding-top: 15px;
+}
+
+.slot__dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 13px;
+  height: 13px;
+  margin-top: 17px;
+  border-radius: 50%;
+  background: var(--dot, #c9c5d1);
+  box-shadow: 0 0 0 3.5px #f5f4f7;
+}
+
+.slot--done .slot__dot {
+  background: #cfcbd6;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 13px 15px;
+  text-align: left;
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.05), 0 6px 16px rgba(23, 23, 26, 0.05);
+}
+
+.card__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slot--done .card__title {
+  color: #adadb5;
+  text-decoration: line-through;
+}
+
+.card__box {
+  flex: 0 0 auto;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2px solid #d6d5dd;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.slot--done .card__box {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.card__tags {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  padding-left: 33px;
+}
+
+.tag-pet {
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.tag-late {
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--orange);
+}
+
+/* An overdue item is the one thing on this screen worth interrupting for. */
+.slot--late .card {
+  box-shadow: 0 0 0 1.5px rgba(239, 106, 53, 0.35),
+    0 6px 16px rgba(239, 106, 53, 0.14);
+}
+
+.slot--late .slot__dot {
+  background: var(--orange);
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 48px 26px 1fr;
+  gap: 0 8px;
+  padding: 10px 0 12px;
+}
+
+.part span:last-child {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b0abb8;
+  padding-top: 2px;
+}
+
+/* Now marker --------------------------------------------------------------- */
+
+.now {
+  display: grid;
+  grid-template-columns: 48px 26px 1fr;
+  align-items: center;
+  gap: 0 8px;
+  padding: 2px 0 16px;
+}
+
+.now__pill {
+  justify-self: end;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--indigo);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.now__knot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 0 3.5px #f5f4f7, 0 0 0 6px rgba(91, 76, 242, 0.22);
+}
+
+.now__rule {
+  height: 2px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(91, 76, 242, 0.5) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.day__empty {
+  margin: 30px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #9a96a1;
+}
+
+/* ==========================================================================
    Tab bar
    ========================================================================== */
 

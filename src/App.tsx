@@ -5,6 +5,7 @@ import { TodayStreakFr } from './screens/TodayStreakFr'
 import { TodayOnboarding } from './screens/TodayOnboarding'
 import { PetsTasks } from './screens/PetsTasks'
 import { PackAccordion } from './screens/PackAccordion'
+import { DayPlan } from './screens/DayPlan'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -43,6 +44,12 @@ const SCREENS = [
     tab: 'Sfora — akordeon',
     caption: 'Ciemne płótno, panele wideo jako akordeon, pionowe etykiety',
     render: () => <PackAccordion />,
+  },
+  {
+    id: 'day',
+    tab: 'Plan dnia — oś czasu',
+    caption: 'Wszystkie zwierzaki w jednym ciągu chronologicznym, ze znacznikiem „teraz”',
+    render: () => <DayPlan />,
   },
 ]
 
