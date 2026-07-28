@@ -11,6 +11,7 @@ import { CareDial } from './screens/CareDial'
 import { PetsAll } from './screens/PetsAll'
 import { PackOrbit } from './screens/PackOrbit'
 import { PackDeck } from './screens/PackDeck'
+import { PetsVoice } from './screens/PetsVoice'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -85,6 +86,12 @@ const SCREENS = [
     tab: 'Sfora — talia',
     caption: 'Karty pupili plus warstwy dnia: liczby, szybkie wpisy, zadania',
     render: () => <PackDeck />,
+  },
+  {
+    id: 'voice',
+    tab: 'Zwierzaki — Pet POV',
+    caption: 'Pupil mówi o swojej potrzebie; kropka na awatarze pokazuje, kto czeka',
+    render: () => <PetsVoice />,
   },
 ]
 
