@@ -1088,49 +1088,48 @@ button {
 
 /* -- Pet POV --------------------------------------------------------------- */
 
-/* The animal speaks for itself. Sits low-left over the shoulder with the tail
-   pointing up at the head, so the bubble never lands on the eyes. Fades with
-   the hero, since it belongs to the animal and not to the sheet. */
-.pov {
-  position: absolute;
-  left: 18px;
-  bottom: 152px;
-  z-index: 4;
-  max-width: 232px;
+/* Anything laid over the hero eats into the animal, which is the one thing the
+   frame exists to show. The speech sits below the roster instead, and its tail
+   points up at the speaker's own avatar — attribution without occlusion. */
+.say {
+  position: relative;
+  margin: 14px var(--gutter) 2px;
   padding: 12px 16px 13px;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(16, 11, 6, 0.14), 0 14px 34px rgba(16, 11, 6, 0.22);
-  opacity: calc(1 - 2.4 * var(--p));
-  transform: translateY(calc(-30px * var(--p)));
+  border-radius: 18px;
+  background: var(--say-bg, #eee);
+  transition: background 0.3s ease;
 }
 
-.pov::before {
+.say::before {
   content: '';
   position: absolute;
-  top: -9px;
-  right: 34px;
+  top: -8px;
+  left: var(--tail, 32px);
+  transform: translateX(-50%);
   border-left: 9px solid transparent;
   border-right: 9px solid transparent;
-  border-bottom: 9px solid #fff;
+  border-bottom: 8px solid var(--say-bg, #eee);
+  transition: left 0.34s cubic-bezier(0.4, 0, 0.2, 1), border-bottom-color 0.3s ease;
 }
 
-.pov__who {
+.say__who {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  color: var(--say-ink, #666);
+  opacity: 0.75;
 }
 
-.pov__text {
+.say__text {
   display: block;
   margin-top: 3px;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
-  line-height: 1.32;
+  line-height: 1.34;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--say-ink, #222);
 }
 
 /* -- Need marker ----------------------------------------------------------- */

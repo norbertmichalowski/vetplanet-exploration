@@ -155,11 +155,14 @@ function PlusIcon({ size = 20 }: { size?: number }) {
 }
 
 /**
- * Screen 5 given the animal a voice. The hero carries a first-person bubble
- * naming the pet's most pressing need, and each roster avatar wears a dot when
- * that animal is waiting on something — so an unattended pet is visible without
- * opening it. Both read from the same task state, so clearing a task clears the
- * bubble and the dot.
+ * Screen 5 given the animal a voice. The pet states its most pressing need in
+ * the first person, and each roster avatar wears a dot when that animal is
+ * waiting on something — so an unattended pet is visible without opening it.
+ *
+ * The speech deliberately sits below the roster rather than over the hero: any
+ * overlay there eats into the animal, which is what the frame exists to show.
+ * The tail points up at the speaker's own avatar, so attribution costs nothing.
+ * Both bubble and dot read from task state, so clearing a task clears them.
  */
 export function PetsVoice() {
   const [activeId, setActiveId] = useState('nero')
@@ -219,13 +222,6 @@ export function PetsVoice() {
               <UsersThree size={22} weight="fill" />
             </button>
 
-            <div className="pov">
-              <span className="pov__who" style={{ color: active.ink }}>
-                {active.name}
-              </span>
-              <span className="pov__text">{need.top ? need.top.voice : active.content}</span>
-            </div>
-
             <div className="pet-hero__meta">
               <p className="pet-hero__name">{active.name}</p>
               <p className="pet-hero__breed">{active.breed}</p>
@@ -265,6 +261,22 @@ export function PetsVoice() {
                   <PlusIcon size={22} />
                 </button>
               </div>
+            </div>
+
+            <div
+              className="say"
+              style={{
+                ['--say-bg' as string]: active.tint,
+                ['--say-ink' as string]: active.ink,
+                // Roster items are 64 wide with a 16 gap inside a 16 gutter, so
+                // item i is centred at 48 + i*80 — minus the bubble's own inset.
+                ['--tail' as string]: `${32 + PETS.findIndex((p) => p.id === activeId) * 80}px`,
+              }}
+            >
+              <span className="say__who">{active.name} mówi</span>
+              <span className="say__text">
+                {need.top ? need.top.voice : active.content}
+              </span>
             </div>
 
             <div className="tasks">
