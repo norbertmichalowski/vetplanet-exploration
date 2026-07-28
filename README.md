@@ -23,6 +23,15 @@ zakładka pojawi się sama.
 | 3 | [TodayStreakFr.tsx](src/screens/TodayStreakFr.tsx) | wersja FR, seria 4, program na ból pleców |
 | 4 | [TodayOnboarding.tsx](src/screens/TodayOnboarding.tsx) | pierwsze uruchomienie, powitanie Mo |
 | 5 | [PetsTasks.tsx](src/screens/PetsTasks.tsx) | zwierzaki + lista zadań (projekt własny, nie z referencji) |
+| 6 | [PackAccordion.tsx](src/screens/PackAccordion.tsx) | sfora jako akordeon paneli wideo, ciemne płótno |
+
+### Ekran 6 — sfora, akordeon
+
+Świadome odejście od reszty: ciemne płótno, brak nagłówka i brak listy. Cały ekran
+to trzy pełnoekranowe klipy ułożone w akordeon — otwarty panel niesie zadania danego
+zwierzaka jako pigułki na szkle. Zwinięte panele podpisują się **pionową typografią**,
+co pozwala zmieścić etykietę w 104 px bez drugiego wiersza. Ekran nie przewija się —
+wysokości są policzone tak, by cała sfora mieściła się w kadrze.
 
 ### Ekran 5 — zwierzaki i zadania
 

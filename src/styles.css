@@ -1025,6 +1025,193 @@ button {
 }
 
 /* ==========================================================================
+   Pack screen — accordion variant
+
+   A deliberate departure: dark canvas, no list and no header bar. The whole
+   screen is three full-bleed clips stacked as an accordion; the open one
+   carries that pet's tasks. Collapsed panels label themselves with vertical
+   type, which is what keeps them readable at 104px without a second row.
+   ========================================================================== */
+
+.screen--dark {
+  background: #131110;
+}
+
+.pack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 70px var(--gutter) 110px;
+}
+
+.pack__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  flex: 0 0 auto;
+}
+
+.pack__kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.pack__friends {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pack__stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.panel {
+  position: relative;
+  flex: 0 0 auto;
+  height: 104px;
+  border-radius: var(--r-banner);
+  overflow: hidden;
+  text-align: left;
+  background: #241f1b;
+  transition: height 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panel--open {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+.panel__clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 7, 5, 0.5) 0%,
+    rgba(10, 7, 5, 0.18) 45%,
+    rgba(10, 7, 5, 0.82) 100%
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* Collapsed panels sit back so the open one stays the focal point. */
+.panel:not(.panel--open) .panel__veil {
+  background: linear-gradient(90deg, rgba(10, 7, 5, 0.86) 0%, rgba(10, 7, 5, 0.6) 100%);
+}
+
+/* Vertical type: reads bottom-to-top, fits 104px without a second row. */
+.panel__spine {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.panel__pending {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.panel__body {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  color: #fff;
+}
+
+.panel__name {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.panel__breed {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chip-dot, #7de29a);
+}
+
+.chip__time {
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 500;
+}
+
+/* ==========================================================================
    Tab bar
    ========================================================================== */
 

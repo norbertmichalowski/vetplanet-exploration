@@ -4,6 +4,7 @@ import { TodayActive } from './screens/TodayActive'
 import { TodayStreakFr } from './screens/TodayStreakFr'
 import { TodayOnboarding } from './screens/TodayOnboarding'
 import { PetsTasks } from './screens/PetsTasks'
+import { PackAccordion } from './screens/PackAccordion'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -36,6 +37,12 @@ const SCREENS = [
     tab: 'Zwierzaki + zadania',
     caption: 'Awatary wideo i lista zadań opieki',
     render: () => <PetsTasks />,
+  },
+  {
+    id: 'pack',
+    tab: 'Sfora — akordeon',
+    caption: 'Ciemne płótno, panele wideo jako akordeon, pionowe etykiety',
+    render: () => <PackAccordion />,
   },
 ]
 
