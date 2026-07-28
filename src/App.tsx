@@ -7,6 +7,7 @@ import { PetsTasks } from './screens/PetsTasks'
 import { PackAccordion } from './screens/PackAccordion'
 import { DayPlan } from './screens/DayPlan'
 import { CareRings } from './screens/CareRings'
+import { CareDial } from './screens/CareDial'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -57,6 +58,12 @@ const SCREENS = [
     tab: 'Opieka — pierścienie',
     caption: 'Awatar jako odczyt postępu; w liście pojawia się tylko tam, gdzie rozróżnia',
     render: () => <CareRings />,
+  },
+  {
+    id: 'dial',
+    tab: 'Opieka — tarcza',
+    caption: 'Sfora jako jeden dysk; wycinek rozwija się na aktywny, środek wraca do wszystkich',
+    render: () => <CareDial />,
   },
 ]
 

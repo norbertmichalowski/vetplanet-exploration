@@ -1822,6 +1822,284 @@ button {
 }
 
 /* ==========================================================================
+   Care dial screen
+
+   No avatar strip: a row of circles is the stock pattern. Instead one disc is
+   split into wedges, each filled with a different animal's clip — so the whole
+   pack is visible at once and "wszystkie" is a state of the object rather than
+   an extra button. Tapping a wedge expands it over the disc; tapping the hub
+   collapses back. The outer arc keeps the avatar doing work: it reads that
+   scope's completion.
+   ========================================================================== */
+
+.dialscreen {
+  padding: 6px 0 0;
+}
+
+.dialscreen__head {
+  padding: 4px var(--gutter) 0;
+}
+
+.dialscreen__date {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a09aa8;
+}
+
+.dialscreen__title {
+  margin: 5px 0 0;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Disc --------------------------------------------------------------------- */
+
+.dial {
+  position: relative;
+  width: 296px;
+  height: 296px;
+  margin: 18px auto 0;
+}
+
+.dial::before {
+  /* Soft bloom so the disc sits in the canvas instead of on it. */
+  content: '';
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 76, 242, 0.09), transparent 68%);
+}
+
+.dial__arc {
+  position: absolute;
+  inset: 0;
+}
+
+.dial__disc {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8ddd0;
+}
+
+/* Each wedge is a button clipped to its sector; the parent circle trims the
+   outer edge, so the clip path only has to cut the two radii. */
+.wedge {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+.wedge video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Focused pet: a full-disc layer cross-fades over the wedges. Interpolating
+   clip-paths between a sector and a full circle is not reliable, so the
+   transition is done with opacity instead. */
+.dial__focus {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.dial--focused .dial__focus {
+  opacity: 1;
+}
+
+.dial__focus video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.dial__spokes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.dial--focused .dial__spokes {
+  opacity: 0;
+}
+
+/* Hub: the label, and the way back to the whole pack. */
+.dial__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(23, 23, 26, 0.1), 0 12px 28px rgba(23, 23, 26, 0.14);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focused, the hub would sit right on the animal's muzzle — the one thing the
+   disc exists to show. It drops to the chest instead, still within reach as the
+   way back. Transform-only so the move interpolates. */
+.dial--focused .dial__hub {
+  transform: translate(-50%, calc(-50% + 76px)) scale(0.84);
+}
+
+.dial__hub-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.dial__hub-score {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a8590;
+}
+
+.dial__hub-back {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.dial__hub-back i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Scope line --------------------------------------------------------------- */
+
+.dialscreen__scope {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px var(--gutter) 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7e4ec;
+}
+
+.dialscreen__scope b {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.dialscreen__scope span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8a8590;
+}
+
+/* List --------------------------------------------------------------------- */
+
+.dialscreen__list {
+  padding: 12px var(--gutter) 0;
+  display: grid;
+  gap: 10px;
+}
+
+.brief {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px 13px 12px;
+  text-align: left;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.05), 0 5px 14px rgba(23, 23, 26, 0.045);
+}
+
+/* The colour rule carries the subject — the disc already taught which hue is
+   whose, so the row needs no second avatar. */
+.brief__rule {
+  flex: 0 0 auto;
+  width: 4px;
+  align-self: stretch;
+  border-radius: 2px;
+  background: var(--rule, #ccc);
+}
+
+.brief__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.brief__title {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brief--done .brief__title {
+  color: #adadb5;
+  text-decoration: line-through;
+}
+
+.brief__meta {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #9a96a1;
+}
+
+.brief--late .brief__meta {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.brief__check {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #d6d5dd;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.brief--done .brief__check {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+/* ==========================================================================
    Tab bar
    ========================================================================== */
 
