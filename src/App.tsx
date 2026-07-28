@@ -10,6 +10,7 @@ import { CareRings } from './screens/CareRings'
 import { CareDial } from './screens/CareDial'
 import { PetsAll } from './screens/PetsAll'
 import { PackOrbit } from './screens/PackOrbit'
+import { PackDeck } from './screens/PackDeck'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -78,6 +79,12 @@ const SCREENS = [
     tab: 'Sfora — konstelacja',
     caption: 'Aktywny trzyma środek, reszta krąży; dotknięcie środka rozkłada trójkę po równo',
     render: () => <PackOrbit />,
+  },
+  {
+    id: 'deck',
+    tab: 'Sfora — talia',
+    caption: 'Karty pupili plus warstwy dnia: liczby, szybkie wpisy, zadania',
+    render: () => <PackDeck />,
   },
 ]
 

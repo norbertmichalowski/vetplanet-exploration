@@ -2339,6 +2339,322 @@ button {
 }
 
 /* ==========================================================================
+   Pack deck screen
+
+   Answers the emptiness of the constellation: one big object with a bare
+   canvas under it left the screen looking unfinished. Here the pets are a fan
+   of cards, and the space below carries real layers — a stat strip, quick
+   logging, the task list and a way to add one. Every band earns its place.
+   ========================================================================== */
+
+.deckscreen__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--gutter) 0;
+}
+
+.deckscreen__date {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a09aa8;
+}
+
+.deckscreen__title {
+  margin: 5px 0 0;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.allpill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid #ddd9e2;
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #6f6a77;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.allpill--on {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.allpill__dots {
+  display: flex;
+  gap: 3px;
+}
+
+.allpill__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* Deck --------------------------------------------------------------------- */
+
+.deck {
+  position: relative;
+  height: 292px;
+  margin-top: 14px;
+}
+
+/* One card size; position, rotation and scale carry the state, so switching is
+   a single transform transition and the clips never remount. */
+.deckcard {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 224px;
+  height: 268px;
+  margin-left: -112px;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #e8ddd0;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(23, 23, 26, 0.18);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.25, 1),
+    opacity 0.4s ease, box-shadow 0.4s ease;
+}
+
+.deckcard video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.deckcard__veil {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(12, 8, 4, 0) 0%, rgba(12, 8, 4, 0.72) 100%);
+}
+
+.deckcard__name {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  color: #fff;
+  text-align: left;
+}
+
+.deckcard__name b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.deckcard__name span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Stat strip --------------------------------------------------------------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 var(--gutter);
+}
+
+.stat {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 13px;
+  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.05), 0 5px 14px rgba(23, 23, 26, 0.04);
+}
+
+.stat b {
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat--alert b {
+  color: var(--orange);
+}
+
+.stat span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9a96a1;
+}
+
+/* Quick log ---------------------------------------------------------------- */
+
+.quick {
+  display: flex;
+  gap: 8px;
+  padding: 16px var(--gutter) 0;
+}
+
+.quickchip {
+  flex: 1 1 0;
+  height: 62px;
+  border-radius: 16px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6f6a77;
+  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.05);
+}
+
+.quickchip svg {
+  color: var(--indigo);
+}
+
+/* Task list ---------------------------------------------------------------- */
+
+.deckscreen__section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 24px var(--gutter) 0;
+}
+
+.deckscreen__section h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.deckscreen__section span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a09aa8;
+}
+
+.deckscreen__list {
+  padding: 12px var(--gutter) 0;
+  display: grid;
+  gap: 8px;
+}
+
+.duty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: left;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.05);
+}
+
+/* Initial tile instead of a thumbnail: at this size a clip would be a smudge,
+   and the letter plus the pet's tint identifies the subject just as fast. */
+.duty__tile {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.duty__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.duty__title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duty--done .duty__title {
+  color: #adadb5;
+  text-decoration: line-through;
+}
+
+.duty__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9a96a1;
+}
+
+.duty--late .duty__meta {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.duty__check {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #d6d5dd;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.duty--done .duty__check {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.addduty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 2px;
+  border-radius: 16px;
+  border: 1.5px dashed #d8d4de;
+  color: #8a8590;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
    Tab bar
    ========================================================================== */
 
