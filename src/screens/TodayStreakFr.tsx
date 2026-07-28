@@ -4,6 +4,7 @@ import {
   Campfire,
   GlassesAvatar,
   MascotCheering,
+  MascotFace,
   PersonAvatar,
   ShoeIcon,
 } from '../components/art'
@@ -93,7 +94,7 @@ export function TodayStreakFr() {
         </div>
       </div>
 
-      <TabBar locale="fr" badge />
+      <TabBar locale="fr" badge avatar={<MascotFace size={66} />} />
     </Phone>
   )
 }

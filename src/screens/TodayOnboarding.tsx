@@ -1,5 +1,6 @@
 import {
   MascotBannerRun,
+  MascotFace,
   MascotSleeping,
   PersonAvatar,
   ShoeIcon,
@@ -56,7 +57,7 @@ export function TodayOnboarding() {
         </div>
       </div>
 
-      <TabBar badge />
+      <TabBar badge avatar={<MascotFace size={66} />} />
     </Phone>
   )
 }

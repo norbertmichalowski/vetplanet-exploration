@@ -6,6 +6,7 @@ import { TodayOnboarding } from './screens/TodayOnboarding'
 import { PetsTasks } from './screens/PetsTasks'
 import { PackAccordion } from './screens/PackAccordion'
 import { DayPlan } from './screens/DayPlan'
+import { CareRings } from './screens/CareRings'
 
 /** Add a new variant here and it shows up as a tab. */
 const SCREENS = [
@@ -50,6 +51,12 @@ const SCREENS = [
     tab: 'Plan dnia — oś czasu',
     caption: 'Wszystkie zwierzaki w jednym ciągu chronologicznym, ze znacznikiem „teraz”',
     render: () => <DayPlan />,
+  },
+  {
+    id: 'care',
+    tab: 'Opieka — pierścienie',
+    caption: 'Awatar jako odczyt postępu; w liście pojawia się tylko tam, gdzie rozróżnia',
+    render: () => <CareRings />,
   },
 ]
 

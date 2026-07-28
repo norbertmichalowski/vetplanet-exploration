@@ -4,6 +4,7 @@ import {
   GreyAvatar,
   JournalIcon,
   LotusIcon,
+  MascotFace,
   MascotRunning,
   ShoeIcon,
 } from '../components/art'
@@ -60,7 +61,7 @@ export function TodayActive() {
         </div>
       </div>
 
-      <TabBar />
+      <TabBar avatar={<MascotFace size={66} />} />
     </Phone>
   )
 }

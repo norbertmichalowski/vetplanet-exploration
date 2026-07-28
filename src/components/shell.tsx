@@ -13,7 +13,7 @@ import {
   TodayIcon,
   WifiIcon,
 } from './icons'
-import { Berry, MascotFace } from './art'
+import { Berry } from './art'
 
 export function Phone({
   children,
@@ -187,9 +187,14 @@ export function TabBar({
   locale?: keyof typeof TABS
   badge?: boolean
   active?: number
-  /** Overrides the mascot in the trailing profile bubble. */
+  /**
+   * Trailing profile bubble. Opt-in on purpose: the bubble should carry the
+   * user's own pet, and a screen it does not suit should simply omit it. There
+   * is no default, so the Alan mascot cannot turn up by accident.
+   */
   avatar?: ReactNode
 }) {
+  const hasAvatar = avatar !== undefined
   const labels = TABS[locale]
   const icons =
     locale === 'pl'
@@ -209,7 +214,7 @@ export function TabBar({
 
   return (
     <nav className="tabbar">
-      <div className="tabbar__pill">
+      <div className={`tabbar__pill${hasAvatar ? '' : ' tabbar__pill--full'}`}>
         {labels.map((label, i) => (
           <button key={label} className={`tab${i === active ? ' tab--active' : ''}`}>
             {icons[i]}
@@ -217,10 +222,12 @@ export function TabBar({
           </button>
         ))}
       </div>
-      <button className="tabbar__avatar" aria-label="Profile">
-        {avatar ?? <MascotFace size={66} />}
-        {badge && <span className="tabbar__badge" />}
-      </button>
+      {hasAvatar && (
+        <button className="tabbar__avatar" aria-label="Profile">
+          {avatar}
+          {badge && <span className="tabbar__badge" />}
+        </button>
+      )}
     </nav>
   )
 }

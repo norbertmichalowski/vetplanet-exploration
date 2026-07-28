@@ -1,6 +1,7 @@
 import {
   MascotBannerBike,
   MascotBannerRun,
+  MascotFace,
   MascotWithBowl,
   PersonAvatar,
   ShoeIcon,
@@ -67,7 +68,7 @@ export function TodayCollect() {
         </div>
       </div>
 
-      <TabBar />
+      <TabBar avatar={<MascotFace size={66} />} />
     </Phone>
   )
 }

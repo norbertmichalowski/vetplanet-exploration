@@ -1556,6 +1556,272 @@ button {
 }
 
 /* ==========================================================================
+   Care rings screen
+
+   The thesis: an avatar earns its place by carrying information, not by
+   decorating. Here each animal's clip sits inside its own progress ring, so
+   the face IS the readout — you scan the row and see who is behind. In the
+   list the avatar appears only in "wszystkie", where it answers "whose task is
+   this" faster than a label; filtered to one pet it would answer nothing, so
+   it steps aside and the time takes the slot.
+   ========================================================================== */
+
+.care__head {
+  padding: 10px var(--gutter) 0;
+}
+
+.care__date {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a09aa8;
+}
+
+.care__title {
+  margin: 5px 0 0;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Rings -------------------------------------------------------------------- */
+
+.rings {
+  display: flex;
+  gap: 14px;
+  padding: 20px var(--gutter) 6px;
+}
+
+.ring {
+  flex: 0 0 auto;
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.ring__dial {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  transform: scale(0.9);
+  opacity: 0.62;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.ring--on .ring__dial {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.ring__dial svg {
+  display: block;
+}
+
+/* The clip sits inside the dial — the ring reads as belonging to that animal. */
+.ring__face {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8ddd0;
+}
+
+.ring__face video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.ring__cluster {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ring__cluster video {
+  position: absolute;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1.5px solid #fff;
+}
+
+.ring__cluster video:nth-child(1) {
+  top: 0;
+  left: 14px;
+}
+
+.ring__cluster video:nth-child(2) {
+  bottom: 0;
+  left: 0;
+}
+
+.ring__cluster video:nth-child(3) {
+  bottom: 0;
+  right: 0;
+}
+
+.ring__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9a96a1;
+}
+
+.ring--on .ring__name {
+  color: var(--ink);
+}
+
+.ring__score {
+  margin-top: -6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b3aeba;
+}
+
+.ring--on .ring__score {
+  color: #6f6a77;
+}
+
+/* Context bar -------------------------------------------------------------- */
+
+.care__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px var(--gutter) 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7e4ec;
+}
+
+.care__scope {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.care__next {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8a8590;
+}
+
+/* List --------------------------------------------------------------------- */
+
+.care__list {
+  padding: 0 var(--gutter);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 72px;
+  text-align: left;
+  border-bottom: 1px solid #eceaf0;
+  background: none;
+}
+
+/* Readable size: at 20px a dog's face is a smudge, at 40px it is an identity. */
+.line__face {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8ddd0;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--edge, transparent);
+}
+
+.line__face video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Same slot, different payload: with one pet chosen the face says nothing new,
+   so the time moves in and keeps the rhythm. */
+.line__slot {
+  flex: 0 0 auto;
+  width: 40px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #8a8590;
+}
+
+.line__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.line__title {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line--done .line__title {
+  color: #adadb5;
+  text-decoration: line-through;
+}
+
+.line__meta {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #9a96a1;
+}
+
+.line--late .line__meta {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.line__check {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #d6d5dd;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.line--done .line__check {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.care__empty {
+  margin: 34px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #9a96a1;
+}
+
+/* ==========================================================================
    Tab bar
    ========================================================================== */
 
@@ -1582,6 +1848,10 @@ button {
   align-items: center;
   padding: 0 4px;
   pointer-events: auto;
+}
+
+.tabbar__pill--full {
+  right: 0;
 }
 
 .tab {
