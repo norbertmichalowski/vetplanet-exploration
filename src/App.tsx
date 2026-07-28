@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { TodayCollect } from './screens/TodayCollect'
+import { TodayActive } from './screens/TodayActive'
+import { TodayStreakFr } from './screens/TodayStreakFr'
+import { TodayOnboarding } from './screens/TodayOnboarding'
+import { PetsTasks } from './screens/PetsTasks'
+
+/** Add a new variant here and it shows up as a tab. */
+const SCREENS = [
+  {
+    id: 'collect',
+    tab: 'Zbieranie jagód',
+    caption: 'Jagody gotowe do zebrania, utracony dostęp do kroków',
+    render: () => <TodayCollect />,
+  },
+  {
+    id: 'active',
+    tab: 'Aktywny dzień',
+    caption: '610 jagód, seria 1, lista wyzwań',
+    render: () => <TodayActive />,
+  },
+  {
+    id: 'streak-fr',
+    tab: 'Seria (FR)',
+    caption: 'Wersja francuska, seria 4, program na ból pleców',
+    render: () => <TodayStreakFr />,
+  },
+  {
+    id: 'onboarding',
+    tab: 'Onboarding',
+    caption: 'Pierwsze uruchomienie, powitanie Mo',
+    render: () => <TodayOnboarding />,
+  },
+  {
+    id: 'pets',
+    tab: 'Zwierzaki + zadania',
+    caption: 'Awatary wideo i lista zadań opieki',
+    render: () => <PetsTasks />,
+  },
+]
+
+export default function App() {
+  const [activeId, setActiveId] = useState(SCREENS[0].id)
+  const active = SCREENS.find((s) => s.id === activeId)!
+
+  return (
+    <div className="gallery">
+      <h1 className="gallery__title">VetPlanet — ekrany</h1>
+
+      <div className="gallery__tabs" role="tablist">
+        {SCREENS.map((screen, i) => (
+          <button
+            key={screen.id}
+            role="tab"
+            aria-selected={screen.id === activeId}
+            className={`gallery__tab${screen.id === activeId ? ' gallery__tab--active' : ''}`}
+            onClick={() => setActiveId(screen.id)}
+          >
+            <span className="gallery__tab-index">{i + 1}</span>
+            {screen.tab}
+          </button>
+        ))}
+      </div>
+
+      <div className="gallery__stage">
+        {/* Keyed so each variant mounts fresh — videos restart, state resets. */}
+        <div key={active.id}>{active.render()}</div>
+        <p className="gallery__caption">{active.caption}</p>
+      </div>
+    </div>
+  )
+}
